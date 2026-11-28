@@ -17,7 +17,7 @@ from getopt import GetoptError
 from ipdb.__main__ import main
 
 
-@patch("ipdb.__main__._get_debugger_cls")
+@patch("ipdb._get_debugger_cls")
 class OptsTest(unittest.TestCase):
     def set_argv(self, *argv):
         argv_patch = patch("ipdb.__main__.sys.argv", argv)
