@@ -102,9 +102,9 @@ class ConfigFile(object):
     """
 
     def __init__(self, filepath):
-        self.first = True
         with open(filepath) as f:
             self.lines = f.readlines()
+        self.first = not any(line.strip() == "[ipdb]" for line in self.lines)
 
     # Python 2.7 (Older dot versions)
     def readline(self):
