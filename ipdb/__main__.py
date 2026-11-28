@@ -32,7 +32,16 @@ def _get_debugger_cls():
         ipapp = TerminalIPythonApp()
         # Avoid output (banner, prints)
         ipapp.interact = False
-        ipapp.initialize(["--no-term-title"])
+        # Guard against empty sys.argv, which causes argparse to raise IndexError
+        saved_argv = None
+        if not sys.argv:
+            saved_argv = sys.argv
+            sys.argv = [""]
+        try:
+            ipapp.initialize(["--no-term-title"])
+        finally:
+            if saved_argv is not None:
+                sys.argv = saved_argv
         shell = ipapp.shell
     else:
         # Running inside IPython
