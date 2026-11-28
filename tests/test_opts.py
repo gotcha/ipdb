@@ -14,7 +14,7 @@ except ImportError:
     from mock import patch
 
 from getopt import GetoptError
-from ipdb.__main__ import main
+from ipdb.__main__ import _get_debugger_cls, main
 
 
 @patch("ipdb.__main__._get_debugger_cls")
@@ -91,3 +91,12 @@ class OptsTest(unittest.TestCase):
                 main()
             except GetoptError:
                 self.fail("GetoptError raised unexpectedly.")
+
+
+class DebuggerClsTest(unittest.TestCase):
+    def test_empty_sys_argv(self):
+        with patch("ipdb.__main__.get_ipython", return_value=None):
+            with patch("ipdb.__main__.sys.argv", []):
+                cls = _get_debugger_cls()
+                self.assertIsNotNone(cls)
+                self.assertEqual(sys.argv, [])
