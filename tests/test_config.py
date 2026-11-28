@@ -338,6 +338,43 @@ class ConfigTest(unittest.TestCase):
             self.assertEqual(self.default_context, cfg.getint("ipdb", "context"))
             self.assertRaises(configparser.NoOptionError, cfg.get, "ipdb", "version")
 
+    def test_ipdb_file_with_explicit_section(self):
+        """
+        Setup: $IPDB_CONFIG unset, $HOME/.ipdb includes [ipdb] section header
+        Result: load $HOME/.ipdb without DuplicateSectionError
+        """
+        os.unlink(self.env_filename)
+        os.unlink(self.pyproject_filename)
+        write_lines_to_file(
+            self.default_filename,
+            [
+                "# comment before section",
+                "[ipdb]",
+                "context = {}".format(str(self.default_context)),
+            ],
+        )
+        with ModifiedEnvironment(IPDB_CONFIG=None, HOME=self.tmpd):
+            cfg = get_config()
+            self.assertEqual(["ipdb"], cfg.sections())
+            self.assertEqual(self.default_context, cfg.getint("ipdb", "context"))
+
+    def test_env_ipdb_file_with_explicit_section(self):
+        """
+        Setup: $IPDB_CONFIG includes [ipdb] section header
+        Result: load $IPDB_CONFIG without DuplicateSectionError
+        """
+        write_lines_to_file(
+            self.env_filename,
+            [
+                "[ipdb]",
+                "context = {}".format(str(self.env_context)),
+            ],
+        )
+        with ModifiedEnvironment(IPDB_CONFIG=self.env_filename, HOME=self.tmpd):
+            cfg = get_config()
+            self.assertEqual(["ipdb"], cfg.sections())
+            self.assertEqual(self.env_context, cfg.getint("ipdb", "context"))
+
 
 class get_context_from_config_TestCase(unittest.TestCase):
     """
