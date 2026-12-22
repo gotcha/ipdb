@@ -44,8 +44,8 @@ jobs:
     - name: install
       run: |
         # Install ipdb, which will install the right IPython version for the current python.
-        pip install -e .
+        pip install -e ".[test]"
     - name: run tests
       run: |
-        coverage run setup.py test
+        coverage run -m unittest discover
         codecov
