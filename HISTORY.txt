@@ -4,6 +4,9 @@ Changelog
 0.13.14 (unreleased)
 --------------------
 
+- Migrate from removed setuptools ``test`` command to ``unittest discover`` and a ``test`` extra.
+  [Mark Colley]
+
 - Run ``black`` on ipdb-codebase with line-length 88. [WouterVH]
 
 

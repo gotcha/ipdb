@@ -162,8 +162,9 @@ If possible, create automated tests for better behaviour control.
 Automated testing
 +++++++++++++++++
 
-To run automated tests locally, create a virtual environment, install `coverage`
-and run `coverage run setup.py test`.
+To run automated tests locally, create a virtual environment, install ``ipdb``
+(``pip install -e ".[test]"``) and ``coverage``, and run
+``coverage run -m unittest discover``.
 
 Third-party support
 -------------------
